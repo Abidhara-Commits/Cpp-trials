@@ -27,11 +27,6 @@ int main(){
     
     //Question 3
 
-    int e;
-    cout<< "Enter a number"<< endl;
-    cin >>e;
-
-    for()
 
 
     return 0;
