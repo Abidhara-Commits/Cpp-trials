@@ -15,7 +15,7 @@ double mul(double a, double b){
     return c;
 }
 double div(double a, double b){
-    int c = a / b;
+    double c = a / b;
     return c;
 }
 
@@ -30,16 +30,16 @@ int main(){
     cin>> c;
 
     if(c == '+'){
-        cout<< add(a, b);
+        cout<< "The result is "<<add(a, b);
     }
     else if(c == '-'){
-        cout<< sub(a, b);
+        cout<< "The result is "<<sub(a, b);
     }
     else if(c == '*'){
-        cout<< mul(a, b);
+        cout<< "The result is "<<mul(a, b);
     }
     else if(c == '/'){
-        cout<< div(a, b);
+        cout<< "The result is "<<div(a, b);
     }
     else {
         cout <<"Invalid input"<<endl;
