@@ -42,7 +42,7 @@ int main(){
         cout<< "The result is "<<div(a, b);
     }
     else {
-        cout <<"Invalid input"<<endl;
+        cout <<"Invalid input, try again later."<<endl;
     }
 
     return 0;
