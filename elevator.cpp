@@ -5,6 +5,9 @@ using namespace std;
 const int MAX_FLOORS = 50;
 const int MAX_ELEVATORS = 10;
 
+
+
+
 // Reads an integer in [min_val, max_val] and clears bad input so loops don't spin.
 
 int read_int_in_range(const char* prompt, int min_val, int max_val) {
