@@ -141,7 +141,7 @@ int main() {
                 if (!wait_to_continue()) return 0;
                 continue;
             }
-
+            //makes it so that the amount is a multiple of 50 and = cash out
             int target_birr = static_cast<int>(cash_out);
             if (static_cast<double>(target_birr) != cash_out || target_birr % 50 != 0) {
                 cout << "Amount must be a multiple of 50 Birr for note dispensing." << endl;
