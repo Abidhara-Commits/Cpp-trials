@@ -8,35 +8,38 @@ void clear_bad_input() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-void wait_to_continue() {
+bool wait_to_continue() {
     int key;
-    cout << endl << "Enter 1 to continue: ";
-    while (!(cin >> key)) {
+    cout << endl << "1. Continue  2. Exit" << endl;
+    cout << "Choice: ";
+    while (!(cin >> key) || (key != 1 && key != 2)) {
         clear_bad_input();
-        cout << "Enter 1 to continue: ";
+        cout << "Enter 1 to continue or 2 to exit: ";
     }
+    if (key == 2) {
+        cout << "Thanks for using CBE" << endl;
+        return false;
+    }
+    return true;
 }
 
 int main() {
-    cout << endl << "Welcome" << endl << endl;
     cout << endl << "Commercial Bank of Ethiopia" << endl << endl;
 
-    int user_acct = 1000;
-    double current_funds = 10000;
- 
-    int dest_acct_a = 1001;
-    double dest_funds_a = 0;
-    int dest_acct_b = 1002;
-    double dest_funds_b = 0;
+    int acc_main = 1000;
+    double bal_main = 10000;
+
+    int acc_1 = 1001;
+    double bal_1 = 0;
+    int acc_2 = 1002;
+    double bal_2 = 0;
 
     int active_pin = 1234;
     int typed_pin;
 
-    //number of trial before getting blocked
     int retry_limit = 5;
     int failed_attempts = 0;
 
-    //1. undertsnad and fix the
     cout << "Enter 4-digit PIN: ";
     while (!(cin >> typed_pin)) {
         clear_bad_input();
@@ -47,7 +50,7 @@ int main() {
         ++failed_attempts;
         int remaining = retry_limit - failed_attempts;
         if (remaining <= 0) {
-            cout << "Too many incorrect attempts." << endl;
+            cout << "Too many incorrect attempts. Thank you." << endl;
             return 0;
         }
         cout << "Incorrect PIN (" << remaining << " left): ";
@@ -68,7 +71,6 @@ int main() {
         cout << "5. PIN Change" << endl;
         cout << "6. Exit" << endl;
         cout << "Choice: ";
-        //3. explain what the while is doing here
         while (!(cin >> menu_pick)) {
             clear_bad_input();
             cout << "Choice: ";
@@ -81,6 +83,15 @@ int main() {
                 cout << "Invalid option (1-6): ";
             }
         }
+
+
+
+
+
+
+
+
+
 
         // 1. Withdraw
         if (menu_pick == 1) {
@@ -111,37 +122,142 @@ int main() {
                 double max_cash_out = 10000;
                 if (cash_out <= 0) {
                     cout << "Amount must be greater than zero." << endl;
-                    wait_to_continue();
+                    if (!wait_to_continue()) return 0;
                     continue;
                 }
                 if (cash_out > max_cash_out) {
                     cout << "Max withdrawal is 10000." << endl;
-                    wait_to_continue();
+                    if (!wait_to_continue()) return 0;
                     continue;
                 }
             } else {
                 cout << "Invalid withdrawal option." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            if (cash_out > current_funds) {
+            if (cash_out > bal_main) {
                 cout << "Insufficient balance." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            current_funds -= cash_out;
-            cout << "Withdrew " << cash_out << ". Balance: " << current_funds << endl;
-            wait_to_continue();
+            int target_birr = static_cast<int>(cash_out);
+            if (static_cast<double>(target_birr) != cash_out || target_birr % 50 != 0) {
+                cout << "Amount must be a multiple of 50 Birr for note dispensing." << endl;
+                if (!wait_to_continue()) return 0;
+                continue;
+            }
+
+            bool dispensed = false;
+            while (!dispensed) {
+                int remaining = target_birr;
+                int notes_200 = 0;
+                int notes_100 = 0;
+                int notes_50 = 0;
+
+                cout << "Choose notes using 200, 100, and 50 Birr (total needed: " << remaining << ")" << endl;
+
+                while (remaining > 0) {
+                    cout << "Remaining: " << remaining << " | How many 200 Birr notes: ";
+                    while (!(cin >> notes_200)) {
+                        clear_bad_input();
+                        cout << "How many 200 Birr notes: ";
+                    }
+                    if (notes_200 < 0) {
+                        cout << "Error: note count cannot be negative." << endl;
+                        continue;
+                    }
+                    if (notes_200 * 200 > remaining) {
+                        cout << "Error: too many 200 Birr notes for remaining amount." << endl;
+                        continue;
+                    }
+                    remaining -= notes_200 * 200;
+                    break;
+                }
+
+                while (remaining > 0) {
+                    cout << "Remaining: " << remaining << " | How many 100 Birr notes: ";
+                    while (!(cin >> notes_100)) {
+                        clear_bad_input();
+                        cout << "How many 100 Birr notes: ";
+                    }
+                    if (notes_100 < 0) {
+                        cout << "Error: note count cannot be negative." << endl;
+                        continue;
+                    }
+                    if (notes_100 * 100 > remaining) {
+                        cout << "Error: too many 100 Birr notes for remaining amount." << endl;
+                        continue;
+                    }
+                    remaining -= notes_100 * 100;
+                    break;
+                }
+
+                while (remaining > 0) {
+                    cout << "Remaining: " << remaining << " | How many 50 Birr notes: ";
+                    while (!(cin >> notes_50)) {
+                        clear_bad_input();
+                        cout << "How many 50 Birr notes: ";
+                    }
+                    if (notes_50 < 0) {
+                        cout << "Error: note count cannot be negative." << endl;
+                        continue;
+                    }
+                    if (notes_50 * 50 > remaining) {
+                        cout << "Error: too many 50 Birr notes for remaining amount." << endl;
+                        continue;
+                    }
+                    remaining -= notes_50 * 50;
+                    break;
+                }
+
+                if (remaining > 0) {
+                    int retry_notes;
+                    cout << "Missing " << remaining << " Birr to complete " << target_birr << "." << endl;
+                    cout << "Enter 1 to re-enter notes, or 0 to cancel: ";
+                    while (!(cin >> retry_notes)) {
+                        clear_bad_input();
+                        cout << "Enter 1 to re-enter notes, or 0 to cancel: ";
+                    }
+                    if (retry_notes == 0) {
+                        cout << "Withdrawal cancelled." << endl;
+                        break;
+                    }
+                } else {
+                    bal_main -= target_birr;
+                    dispensed = true;
+                    cout << "Dispensed: " << notes_200 << "x200, " << notes_100 << "x100, " << notes_50 << "x50." << endl;
+                    cout << "Withdrew " << target_birr << ". Balance: " << bal_main << endl;
+                }
+            }
+
+            if (!wait_to_continue()) return 0;
         }
+
+
+
+
+
+
+
+
+
 
         // 2. Balance
         else if (menu_pick == 2) {
             cout << endl << "Balance" << endl;
-            cout << "Balance: " << current_funds << endl;
-            wait_to_continue();
+            cout << "Balance: " << bal_main << endl;
+            if (!wait_to_continue()) return 0;
         }
+
+
+
+
+
+
+
+
 
         // 3. Deposit
         else if (menu_pick == 3) {
@@ -150,41 +266,39 @@ int main() {
             int note_qty = 0;
             double staged_deposit = 0;
 
-            cout << "5 Birr notes: ";
-            while (!(cin >> note_qty)) { clear_bad_input(); cout << "5 Birr notes: "; }
-            if (note_qty < 0) { cout << "Negative count not allowed." << endl; wait_to_continue(); continue; }
-            staged_deposit += 5 * note_qty;
-
-            cout << "10 Birr notes: ";
-            while (!(cin >> note_qty)) { clear_bad_input(); cout << "10 Birr notes: "; }
-            if (note_qty < 0) { cout << "Negative count not allowed." << endl; wait_to_continue(); continue; }
-            staged_deposit += 10 * note_qty;
-
             cout << "50 Birr notes: ";
             while (!(cin >> note_qty)) { clear_bad_input(); cout << "50 Birr notes: "; }
-            if (note_qty < 0) { cout << "Negative count not allowed." << endl; wait_to_continue(); continue; }
+            if (note_qty < 0) { cout << "Negative count not allowed." << endl; if (!wait_to_continue()) return 0; continue; }
             staged_deposit += 50 * note_qty;
 
             cout << "100 Birr notes: ";
             while (!(cin >> note_qty)) { clear_bad_input(); cout << "100 Birr notes: "; }
-            if (note_qty < 0) { cout << "Negative count not allowed." << endl; wait_to_continue(); continue; }
+            if (note_qty < 0) { cout << "Negative count not allowed." << endl; if (!wait_to_continue()) return 0; continue; }
             staged_deposit += 100 * note_qty;
 
             cout << "200 Birr notes: ";
             while (!(cin >> note_qty)) { clear_bad_input(); cout << "200 Birr notes: "; }
-            if (note_qty < 0) { cout << "Negative count not allowed." << endl; wait_to_continue(); continue; }
+            if (note_qty < 0) { cout << "Negative count not allowed." << endl; if (!wait_to_continue()) return 0; continue; }
             staged_deposit += 200 * note_qty;
 
             if (staged_deposit <= 0) {
                 cout << "Deposit must be greater than zero." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            current_funds += staged_deposit;
-            cout << "Deposited " << staged_deposit << ". Balance: " << current_funds << endl;
-            wait_to_continue();
+            bal_main += staged_deposit;
+            cout << "Deposited " << staged_deposit << ". Balance: " << bal_main << endl;
+            if (!wait_to_continue()) return 0;
         }
+
+
+
+
+
+
+
+
 
         // 4. Transfer
         else if (menu_pick == 4) {
@@ -197,15 +311,15 @@ int main() {
                 cout << "Target account: ";
             }
 
-            if (target_acct == user_acct) {
+            if (target_acct == acc_main) {
                 cout << "Cannot transfer to your own account." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            if (target_acct != dest_acct_a && target_acct != dest_acct_b) {
+            if (target_acct != acc_1 && target_acct != acc_2) {
                 cout << "Account not found." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
@@ -218,25 +332,34 @@ int main() {
 
             if (send_birr <= 0) {
                 cout << "Invalid transfer amount." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            if (send_birr > current_funds) {
+            if (send_birr > bal_main) {
                 cout << "Insufficient balance." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
-            current_funds -= send_birr;
-            if (target_acct == dest_acct_a)
-                dest_funds_a += send_birr;
+            bal_main -= send_birr;
+            if (target_acct == acc_1)
+                bal_1 += send_birr;
             else
-                dest_funds_b += send_birr;
+                bal_2 += send_birr;
 
             cout << "Transferred " << send_birr << " to " << target_acct << "." << endl;
-            wait_to_continue();
+            if (!wait_to_continue()) return 0;
         }
+
+
+
+
+
+
+
+
+
 
         // 5. PIN Change
         else if (menu_pick == 5) {
@@ -251,23 +374,33 @@ int main() {
 
             if (updated_pin < 1000 || updated_pin > 9999) {
                 cout << "PIN must be 4 digits." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
             if (updated_pin == active_pin) {
                 cout << "New PIN must differ from current PIN." << endl;
-                wait_to_continue();
+                if (!wait_to_continue()) return 0;
                 continue;
             }
 
             active_pin = updated_pin;
             cout << "PIN updated." << endl;
-            wait_to_continue();
+            if (!wait_to_continue()) return 0;
         }
+
+
+
+
+
+
+
+
+        
 
         // 6. Exit
         else if (menu_pick == 6) {
+            cout << "Thank you." << endl;
             return 0;
         }
     }
