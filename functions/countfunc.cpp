@@ -1,8 +1,8 @@
 #include <iostream>
 using namespace std;
 
-double max(int temp){
-    int a, b, c, d, e;
+double max(int a, int b,int c, int d,int e){
+    int temp;
     if (a > b){temp = a; a = b; b = temp; }
     if (a > c){temp = a; a = c; c = temp; }
     if (a > d){temp = a; a = d; d = temp; }
@@ -19,8 +19,8 @@ double max(int temp){
 
     return e;
 }
-double min(int temp){
-    int a, b, c, d, e;
+double min(int a, int b,int c, int d,int e){
+    int temp;
     if (a < b){temp = a; a = b; b = temp; }
     if (a < c){temp = a; a = c; c = temp; }
     if (a < d){temp = a; a = d; d = temp; }
@@ -37,6 +37,10 @@ double min(int temp){
 
     return e;
 }
+double avg(int a, int b, int c, int d, int e) {
+    return (a + b + c + d + e) / 5.0;
+}
+
 
 int main(){
     int a, b, c, d, e;
@@ -51,9 +55,12 @@ int main(){
     cout<<"Course Grade 5"<<endl;
     cin>>e;
 
-    cout <<"The Sum is "<< a+b+c+d+e <<endl;
+    cout <<"The Sum is "<< (a + b + c + d + e) <<endl;
     cout<< "The maximum is "<< max(a,b,c,d,e)<<endl;
     cout<< "The mainimum is "<< min(a,b,c,d,e)<<endl;
+    cout<< "The average is "<< avg(a,b,c,d,e) <<endl;
+
+
 
    return 0;
 }
